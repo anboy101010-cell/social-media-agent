@@ -14,78 +14,136 @@ body {
     margin: 0;
     padding: 20px;
     font-family: Arial, sans-serif;
-    background: #101114;
-    color: white;
+    background: #0f0b1a;
+    color: #ffffff;
 }
 
 .container {
-    max-width: 600px;
+    max-width: 650px;
     margin: auto;
 }
 
-h1 {
-    color: #a78bfa;
+header {
     text-align: center;
+    padding: 20px 0;
+}
+
+h1 {
+    color: #c4b5fd;
+    margin-bottom: 8px;
 }
 
 .subtitle {
-    text-align: center;
     color: #aaa;
+    font-size: 14px;
 }
 
 .card {
-    background: #1c1d23;
+    background: #1c1729;
+    border: 1px solid #382c50;
     padding: 20px;
-    border-radius: 12px;
+    border-radius: 16px;
     margin-top: 20px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #ddd6fe;
 }
 
 label {
     display: block;
-    margin-top: 15px;
+    margin-top: 18px;
     margin-bottom: 8px;
+    font-size: 14px;
+    color: #ddd;
 }
 
 select, input, textarea {
     width: 100%;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #444;
-    background: #292a31;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid #4b3b68;
+    background: #292137;
     color: white;
     font-size: 16px;
 }
 
 textarea {
-    min-height: 100px;
+    min-height: 110px;
     resize: vertical;
 }
 
 button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 20px;
+    padding: 13px;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
     background: #8b5cf6;
     color: white;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
+    cursor: pointer;
 }
 
 button:active {
     background: #6d28d9;
 }
 
+.main-button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.secondary-button {
+    background: #352746;
+    border: 1px solid #5b467b;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.button-row button {
+    flex: 1;
+}
+
 #result {
     white-space: pre-wrap;
-    line-height: 1.6;
+    line-height: 1.7;
     overflow-wrap: anywhere;
+    background: #120e1c;
+    border-radius: 10px;
+    padding: 15px;
+    min-height: 100px;
+    color: #e9ddff;
 }
 
 .note {
     color: #aaa;
     font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 450px) {
+    body {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
 }
 </style>
 </head>
@@ -94,48 +152,87 @@ button:active {
 
 <div class="container">
 
-<h1>Social Media Agent</h1>
-<p class="subtitle">YouTube + Instagram Content Assistant</p>
+<header>
+    <h1>Social Media Agent</h1>
+    <p class="subtitle">YouTube + Instagram Content Assistant</p>
+</header>
 
 <div class="card">
 
 <h2>Create Content</h2>
 
 <label for="platform">Select Platform</label>
-<select id="platform">
-    <option>YouTube</option>
-    <option>Instagram</option>
+<select id="platform" onchange="updateOptions()">
+    <option value="YouTube">YouTube</option>
+    <option value="Instagram">Instagram</option>
 </select>
 
 <label for="topic">Video Topic</label>
 <input id="topic" placeholder="Example: History of Paper">
 
 <label for="type">Content Type</label>
-<select id="type">
-    <option>Video Script</option>
-    <option>Video Ideas</option>
-    <option>Title and Description</option>
-    <option>Instagram Caption</option>
-    <option>Hashtags</option>
-</select>
+<select id="type"></select>
 
 <label for="details">Extra Instructions</label>
 <textarea id="details" placeholder="Write your instructions here..."></textarea>
 
-<button onclick="createContent()">Create Content</button>
+<button class="main-button" onclick="createContent()">
+    Create Content
+</button>
 
 </div>
 
 <div class="card">
+
 <h2>Your Content</h2>
 <p class="note">Your generated content will appear here.</p>
+
 <div id="result">Waiting for your topic...</div>
-<button onclick="copyContent()">Copy Content</button>
+
+<div class="button-row">
+    <button onclick="copyContent()">Copy Content</button>
+    <button class="secondary-button" onclick="clearContent()">Clear</button>
 </div>
+
+</div>
+
+<footer>
+    Social Media Agent • Content Assistant
+</footer>
 
 </div>
 
 <script>
+function updateOptions() {
+
+    const platform = document.getElementById("platform").value;
+    const type = document.getElementById("type");
+
+    type.innerHTML = "";
+
+    let options;
+
+    if (platform === "YouTube") {
+        options = [
+            "Video Script",
+            "Video Ideas",
+            "Title and Description"
+        ];
+    } else {
+        options = [
+            "Instagram Caption",
+            "Hashtags",
+            "Reel Script"
+        ];
+    }
+
+    options.forEach(function(option) {
+        const item = document.createElement("option");
+        item.textContent = option;
+        type.appendChild(item);
+    });
+}
+
 function createContent() {
 
     const platform = document.getElementById("platform").value;
@@ -158,12 +255,17 @@ function createContent() {
 
     document.getElementById("result").textContent =
         "Your AI prompt:\n\n" + prompt +
-        "\n\nThis is a prompt preview. AI generation will be connected in the next step.";
+        "\n\nAI generation will be connected in the next step.";
 }
 
 function copyContent() {
 
     const content = document.getElementById("result").textContent;
+
+    if (!content || content === "Waiting for your topic...") {
+        alert("Nothing to copy yet.");
+        return;
+    }
 
     if (navigator.clipboard) {
         navigator.clipboard.writeText(content)
@@ -173,6 +275,15 @@ function copyContent() {
         alert("Please copy the text manually.");
     }
 }
+
+function clearContent() {
+    document.getElementById("topic").value = "";
+    document.getElementById("details").value = "";
+    document.getElementById("result").textContent =
+        "Waiting for your topic...";
+}
+
+updateOptions();
 </script>
 
 </body>
