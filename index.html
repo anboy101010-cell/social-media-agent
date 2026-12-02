@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Agent</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #101114;
+    color: white;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+}
+
+h1 {
+    color: #a78bfa;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+}
+
+.card {
+    background: #1c1d23;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+select, input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #292a31;
+    color: white;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #8b5cf6;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:active {
+    background: #6d28d9;
+}
+
+#result {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.note {
+    color: #aaa;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Social Media Agent</h1>
+<p class="subtitle">YouTube + Instagram Content Assistant</p>
+
+<div class="card">
+
+<h2>Create Content</h2>
+
+<label for="platform">Select Platform</label>
+<select id="platform">
+    <option>YouTube</option>
+    <option>Instagram</option>
+</select>
+
+<label for="topic">Video Topic</label>
+<input id="topic" placeholder="Example: History of Paper">
+
+<label for="type">Content Type</label>
+<select id="type">
+    <option>Video Script</option>
+    <option>Video Ideas</option>
+    <option>Title and Description</option>
+    <option>Instagram Caption</option>
+    <option>Hashtags</option>
+</select>
+
+<label for="details">Extra Instructions</label>
+<textarea id="details" placeholder="Write your instructions here..."></textarea>
+
+<button onclick="createContent()">Create Content</button>
+
+</div>
+
+<div class="card">
+<h2>Your Content</h2>
+<p class="note">Your generated content will appear here.</p>
+<div id="result">Waiting for your topic...</div>
+<button onclick="copyContent()">Copy Content</button>
+</div>
+
+</div>
+
+<script>
+function createContent() {
+
+    const platform = document.getElementById("platform").value;
+    const topic = document.getElementById("topic").value.trim();
+    const type = document.getElementById("type").value;
+    const details = document.getElementById("details").value.trim();
+
+    if (!topic) {
+        document.getElementById("result").textContent =
+            "Please enter a video topic first.";
+        return;
+    }
+
+    const prompt =
+        "Create content for " + platform +
+        "\nTopic: " + topic +
+        "\nContent Type: " + type +
+        "\nExtra Instructions: " + details +
+        "\n\nPlease create engaging, original content.";
+
+    document.getElementById("result").textContent =
+        "Your AI prompt:\n\n" + prompt +
+        "\n\nThis is a prompt preview. AI generation will be connected in the next step.";
+}
+
+function copyContent() {
+
+    const content = document.getElementById("result").textContent;
+
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(content)
+            .then(() => alert("Copied!"))
+            .catch(() => alert("Please copy the text manually."));
+    } else {
+        alert("Please copy the text manually.");
+    }
+}
+</script>
+
+</body>
+</html>
